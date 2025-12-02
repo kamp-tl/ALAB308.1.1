@@ -44,7 +44,7 @@ const dontDoThis = ((n1 + n2 + n3 + n4) == 50) &&
   !(n1 > 25 || n2 > 25 || n3 > 25 || n4 > 25) && 
   (n1 != n2 && n1 != n3 && n1 != n4 && n2 != n3 && n2 != n4 && n3 != n4);
 
-  
+//divisible by five   
 let numArray = [n1, n2, n3, n4];
 let divisibleFive = () => {
     let fiveArray = []
@@ -54,5 +54,17 @@ let divisibleFive = () => {
     return fiveArray;
   }
 //
-divisibleFive()
-console.log(divisibleFive());
+let fiveArray = divisibleFive()
+console.log("The Numbers divisble by 5 are: " + fiveArray);
+
+// check if first number is larger than last 
+let firstLargerLast = (n1>n4);
+console.log(firstLargerLast);
+
+//arithmetic chain 
+let arithChain = ((n2 - n1)*n3)%n4;
+console.log(arithChain);
+
+//isOver25 changed
+//not gonna lie, I didn't really understand what this question was prompting. 
+const isNotOver25 = n1 < 25 || n2 < 25 || n3 < 25 || n4 < 25;
