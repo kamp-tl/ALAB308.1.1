@@ -44,6 +44,8 @@ const dontDoThis = ((n1 + n2 + n3 + n4) == 50) &&
   !(n1 > 25 || n2 > 25 || n3 > 25 || n4 > 25) && 
   (n1 != n2 && n1 != n3 && n1 != n4 && n2 != n3 && n2 != n4 && n3 != n4);
 
+
+//Solutions for part 1
 //divisible by five   
 let numArray = [n1, n2, n3, n4];
 let divisibleFive = () => {
@@ -59,12 +61,31 @@ console.log("The Numbers divisble by 5 are: " + fiveArray);
 
 // check if first number is larger than last 
 let firstLargerLast = (n1>n4);
-console.log(firstLargerLast);
+console.log(firstLargerLast + ", the first number is larger");
 
 //arithmetic chain 
 let arithChain = ((n2 - n1)*n3)%n4;
-console.log(arithChain);
+console.log("The remainder is: " +arithChain);
 
 //isOver25 changed
 //not gonna lie, I didn't really understand what this question was prompting. 
 const isNotOver25 = n1 < 25 || n2 < 25 || n3 < 25 || n4 < 25;
+
+// part 2 
+let distanceTrip = 1500;
+let speed = [55,65,75];
+let fuelBudget = 175;
+let fuelCost = 3;
+
+let fuelNeed = (s) => {return distanceTrip/speed[s]};
+let fuelCostAtSpeed = (s) => {return fuelNeed(s) * fuelCost}; 
+let enoughBudget = fuelBudget> fuelCostAtSpeed(2);
+console.log(enoughBudget+ ", the budget is enough at the fastest speed.")
+let tripLength = (s) => {return distanceTrip/speed[s];}
+
+console.log(`The fuel needed to average 55 is ${Math.ceil(fuelNeed(0))}. It would cost ${Math.ceil(fuelCostAtSpeed(0))} dollars 
+while taking ${Math.ceil(tripLength(0))} hours.`);
+console.log(`The fuel needed to average 65 is ${Math.ceil(fuelNeed(1))}. It would cost ${Math.ceil(fuelCostAtSpeed(1))} dollars 
+while taking ${Math.ceil(tripLength(1))} hours.`);
+console.log(`The fuel needed to average 75 is ${Math.ceil(fuelNeed(2))}. It would cost ${Math.ceil(fuelCostAtSpeed(2))} dollars 
+while taking ${Math.ceil(tripLength(2))} hours.`);
