@@ -76,7 +76,9 @@ let distanceTrip = 1500;
 let speed = [55,65,75];
 let fuelBudget = 175;
 let fuelCost = 3;
+let mpg = 23;
 
+//think i messed up the flow bc i was excited to write functions 
 let fuelNeed = (s) => {return distanceTrip/speed[s]};
 let fuelCostAtSpeed = (s) => {return fuelNeed(s) * fuelCost}; 
 let enoughBudget = fuelBudget> fuelCostAtSpeed(2);
@@ -91,7 +93,8 @@ let tripLength = (s) => {return distanceTrip/speed[s];}
 // while taking ${Math.ceil(tripLength(2))} hours.`);
 
 let logPart2 = (s) => {
-  console.log(`The fuel needed to average ${speed[s]}mph is ${Math.ceil(fuelNeed(s))} gallons. It would cost ${Math.ceil(fuelCostAtSpeed(s))} dollars 
+  console.log(`The fuel needed to average ${speed[s]}mph is ${Math.ceil(fuelNeed(s))} gallons. 
+  It would cost ${Math.ceil(fuelCostAtSpeed(s))} dollars 
   while taking ${Math.ceil(tripLength(s))} hours.`)
 }
 
