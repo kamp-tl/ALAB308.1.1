@@ -83,9 +83,18 @@ let enoughBudget = fuelBudget> fuelCostAtSpeed(2);
 console.log(enoughBudget+ ", the budget is enough at the fastest speed.")
 let tripLength = (s) => {return distanceTrip/speed[s];}
 
-console.log(`The fuel needed to average 55 is ${Math.ceil(fuelNeed(0))}. It would cost ${Math.ceil(fuelCostAtSpeed(0))} dollars 
-while taking ${Math.ceil(tripLength(0))} hours.`);
-console.log(`The fuel needed to average 65 is ${Math.ceil(fuelNeed(1))}. It would cost ${Math.ceil(fuelCostAtSpeed(1))} dollars 
-while taking ${Math.ceil(tripLength(1))} hours.`);
-console.log(`The fuel needed to average 75 is ${Math.ceil(fuelNeed(2))}. It would cost ${Math.ceil(fuelCostAtSpeed(2))} dollars 
-while taking ${Math.ceil(tripLength(2))} hours.`);
+// console.log(`The fuel needed to average 55mph is ${Math.ceil(fuelNeed(0))} gallons. It would cost ${Math.ceil(fuelCostAtSpeed(0))} dollars 
+// while taking ${Math.ceil(tripLength(0))} hours.`);
+// console.log(`The fuel needed to average 65mph is ${Math.ceil(fuelNeed(1))} gallons. It would cost ${Math.ceil(fuelCostAtSpeed(1))} dollars 
+// while taking ${Math.ceil(tripLength(1))} hours.`);
+// console.log(`The fuel needed to average 75mph is ${Math.ceil(fuelNeed(2))} gallons. It would cost ${Math.ceil(fuelCostAtSpeed(2))} dollars 
+// while taking ${Math.ceil(tripLength(2))} hours.`);
+
+let logPart2 = (s) => {
+  console.log(`The fuel needed to average ${speed[s]}mph is ${Math.ceil(fuelNeed(s))} gallons. It would cost ${Math.ceil(fuelCostAtSpeed(s))} dollars 
+  while taking ${Math.ceil(tripLength(s))} hours.`)
+}
+
+logPart2(0);
+logPart2(1);
+logPart2(2);
